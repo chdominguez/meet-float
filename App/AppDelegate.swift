@@ -14,6 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let bridge = BridgeServer()
     private var panelController: PanelController!
     private var statusItem: NSStatusItem!
+    private let setup = SetupWindowController()
 
     // Latest call state reported by the extension.
     private var extConnected = false
@@ -29,7 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         set { UserDefaults.standard.set(newValue, forKey: "autoShow"); rebuildMenu() }
     }
 
-    static let extensionBundleID = "com.local.MeetFloat.Extension"
+    static let extensionBundleID = "com.chdominguez.MeetFloat.Extension"
     static let safariBundleIDs: Set<String> = ["com.apple.Safari", "com.apple.SafariTechnologyPreview"]
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -42,6 +43,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             DebugLog.write("extension connected=\(connected)")
             guard let self else { return }
             self.extConnected = connected
+            self.setup.model.extensionConnected = connected
             if !connected { self.inCall = false }
             self.panelController.deliver(#"{"type":"extConnected","connected":\#(connected)}"#)
             self.rebuildMenu()
@@ -56,6 +58,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem.button?.image = NSImage(systemSymbolName: "pip", accessibilityDescription: "Meet Float")
         rebuildMenu()
+
+        if !UserDefaults.standard.bool(forKey: "didShowSetup") {
+            UserDefaults.standard.set(true, forKey: "didShowSetup")
+            setup.show()
+        }
+    }
+
+    /// Double-clicking the app again (it's already running in the menu bar) opens setup.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        setup.show()
+        return false
     }
 
     // MARK: Messages
@@ -160,7 +173,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         auto.state = autoShow ? .on : .off
         menu.addItem(auto)
         menu.addItem(.separator())
+        menu.addItem(withTitle: "Setup…", action: #selector(showSetup), keyEquivalent: "")
         menu.addItem(withTitle: "Open Safari Extension Settings…", action: #selector(openExtensionSettings), keyEquivalent: "")
+        menu.addItem(withTitle: "Project Page…", action: #selector(openProjectPage), keyEquivalent: "")
         menu.addItem(.separator())
         menu.addItem(withTitle: "Quit Meet Float", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         for item in menu.items where item.action != nil && item.action != #selector(NSApplication.terminate(_:)) {
@@ -171,6 +186,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func menuToggle() { togglePanel() }
     @objc private func menuAutoShow() { autoShow.toggle(); evaluateAutoShow() }
+    @objc private func showSetup() { setup.show() }
+    @objc private func openProjectPage() {
+        NSWorkspace.shared.open(URL(string: "https://github.com/chdominguez/meet-float")!)
+    }
     @objc private func openExtensionSettings() {
         SFSafariApplication.showPreferencesForExtension(withIdentifier: Self.extensionBundleID) { error in
             if let error { NSLog("[MeetFloat] open settings failed: %@", error.localizedDescription) }

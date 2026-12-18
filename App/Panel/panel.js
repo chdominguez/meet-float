@@ -229,6 +229,8 @@ window.bridgeReceive = (json) => {
       stopStream(false); break;
     case 'rtc':
       onRtc(m.payload); return;
+    case 'demo':          // dev tool (scripts/fake_extension.swift): keep the control bar visible
+      document.body.classList.add('pinned'); break;
     case 'frame':
       if (ui.streaming === 'jpeg') { $('jpeg').src = m.data; }
       break;

@@ -22,7 +22,9 @@ final class PanelController: NSObject, WKScriptMessageHandler, NSWindowDelegate 
         webView = FirstClickWebView(frame: panel.contentView!.bounds, configuration: config)
         webView.autoresizingMask = [.width, .height]
         webView.setValue(false, forKey: "drawsBackground")
+        #if DEBUG
         if #available(macOS 13.3, *) { webView.isInspectable = true }
+        #endif
         panel.contentView!.addSubview(webView)
         panel.delegate = self
 

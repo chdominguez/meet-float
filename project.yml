@@ -1,18 +1,21 @@
 name: MeetFloat
 options:
-  bundleIdPrefix: com.local
+  bundleIdPrefix: com.chdominguez
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
 settings:
   base:
+    # Ad-hoc ("Sign to Run Locally") by default so anyone can build for free.
+    # scripts/build-dmg.sh re-signs with a Developer ID when one is available.
     CODE_SIGN_IDENTITY: "-"
     CODE_SIGN_STYLE: Manual
     DEVELOPMENT_TEAM: ""
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
-    ENABLE_HARDENED_RUNTIME: NO
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
 targets:
   MeetFloat:
     type: application
@@ -25,12 +28,16 @@ targets:
     info:
       path: App/Info.plist
       properties:
+        CFBundleName: Meet Float
         CFBundleDisplayName: Meet Float
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleIconName: AppIcon
         LSUIElement: true
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         NSPrincipalClass: NSApplication
         LSApplicationCategoryType: public.app-category.productivity
+        NSHumanReadableCopyright: "© 2026 Christian Domínguez. MIT License."
     entitlements:
       path: App/MeetFloat.entitlements
       properties:
@@ -39,7 +46,10 @@ targets:
         com.apple.security.network.client: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.MeetFloat
+        PRODUCT_NAME: Meet Float
+        PRODUCT_MODULE_NAME: MeetFloat
+        PRODUCT_BUNDLE_IDENTIFIER: com.chdominguez.MeetFloat
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
   MeetFloatExtension:
     type: app-extension
     platform: macOS
@@ -48,9 +58,11 @@ targets:
     info:
       path: Extension/Info.plist
       properties:
-        CFBundleDisplayName: Meet Float Extension
+        CFBundleDisplayName: Meet Float
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "© 2026 Christian Domínguez. MIT License."
         NSExtension:
           NSExtensionPointIdentifier: com.apple.Safari.web-extension
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
@@ -62,4 +74,13 @@ targets:
       - sdk: SafariServices.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.MeetFloat.Extension
+        PRODUCT_BUNDLE_IDENTIFIER: com.chdominguez.MeetFloat.Extension
+schemes:
+  MeetFloat:
+    build:
+      targets:
+        MeetFloat: all
+    run:
+      config: Debug
+    archive:
+      config: Release

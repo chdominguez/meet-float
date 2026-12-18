@@ -1,8 +1,8 @@
 import Foundation
 
 /// Opt-in diagnostics (they include participant names and Meet's button labels).
-/// Enable:  defaults write ~/Library/Containers/com.local.MeetFloat/Data/Library/Preferences/com.local.MeetFloat debugLog -bool true
-/// Then:    tail -f ~/Library/Containers/com.local.MeetFloat/Data/tmp/meetfloat.log
+/// Enable:  defaults write ~/Library/Containers/com.chdominguez.MeetFloat/Data/Library/Preferences/com.chdominguez.MeetFloat debugLog -bool true
+/// Then:    tail -f ~/Library/Containers/com.chdominguez.MeetFloat/Data/tmp/meetfloat.log
 enum DebugLog {
     private static let queue = DispatchQueue(label: "MeetFloat.log")
     static let url = FileManager.default.temporaryDirectory.appendingPathComponent("meetfloat.log")
