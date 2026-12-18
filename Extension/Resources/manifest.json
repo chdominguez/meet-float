@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Meet Float",
+  "description": "Always-on-top floating window with controls for Google Meet in Safari.",
+  "version": "0.1.0",
+  "icons": {
+    "48": "icon-48.png",
+    "96": "icon-96.png",
+    "128": "icon-128.png",
+    "256": "icon-256.png",
+    "512": "icon-512.png"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*"
+      ],
+      "js": [
+        "selectors.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Toggle Meet Float window",
+    "default_icon": {
+      "16": "toolbar-16.png",
+      "32": "toolbar-32.png"
+    }
+  },
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "Alt+Command+P"
+      },
+      "description": "Toggle the floating Meet window"
+    }
+  },
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*"
+  ]
+}
