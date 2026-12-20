@@ -105,7 +105,7 @@ brew install xcodegen
 - If the window stays empty after you update or restart the app, reload the Meet tab.
 - The free build needs Safari's "Allow unsigned extensions" (see above). A notarized build would remove that step.
 
-Contributions are welcome, especially selector fixes for other Meet languages in `selectors.js`.
+Contributions are welcome, especially selector fixes for other Meet languages in `selectors.js` (English) and `selectors.es.js` (Spanish).
 
 ## Disclaimer
 Not affiliated with or endorsed by Google. "Google Meet" is a trademark of Google LLC.
