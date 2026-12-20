@@ -11,6 +11,7 @@
 		0451346D4B88676B0DF339AE /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17CFBDD2770698CA92C0B501 /* SafariWebExtensionHandler.swift */; };
 		09D1322315E5CE1968F1B570 /* panel.css in Resources */ = {isa = PBXBuildFile; fileRef = A70C560F5A95730307619DA7 /* panel.css */; };
 		1DCD5E5A1835232291DF6A53 /* FloatingPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A682020AFB2641D9A84F1F67 /* FloatingPanel.swift */; };
+		35B7AE4F8C2BB42AC0B81D9A /* selectors.es.js in Resources */ = {isa = PBXBuildFile; fileRef = 5814A7505EF01C34E789DC11 /* selectors.es.js */; };
 		385E06B25C7E54B5870E970B /* panel.html in Resources */ = {isa = PBXBuildFile; fileRef = 992B8B3CA58335DF4071488C /* panel.html */; };
 		3F404F9EF8880EA6E2B6D981 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 66E73BCAAB9DABCACA9915D9 /* background.js */; };
 		4A752582A481B9CEFAAFD133 /* MeetFloatExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FCE666D006A148BD54E9B939 /* MeetFloatExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -67,6 +68,7 @@
 		43845C513B42F8093288FFA5 /* toolbar-16.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "toolbar-16.png"; sourceTree = "<group>"; };
 		443D19FA287651B5B69044DA /* selectors.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = selectors.js; sourceTree = "<group>"; };
 		4CE82E5B77D543F16E0E1C4E /* MeetFloatExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MeetFloatExtension.entitlements; sourceTree = "<group>"; };
+		5814A7505EF01C34E789DC11 /* selectors.es.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = selectors.es.js; sourceTree = "<group>"; };
 		5DC4CB82A4834F80F74848D5 /* icon-96.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-96.png"; sourceTree = "<group>"; };
 		66E73BCAAB9DABCACA9915D9 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = background.js; sourceTree = "<group>"; };
 		72B34BD17ECEA85541F839A2 /* MeetFloat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeetFloat.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -112,6 +114,7 @@
 				77BF25C4E6BC2098A893BB92 /* icon-256.png */,
 				DA2C1E68D6572CBE30E24EC5 /* icon-512.png */,
 				08B7348FB9E12A0E39581CBB /* manifest.json */,
+				5814A7505EF01C34E789DC11 /* selectors.es.js */,
 				443D19FA287651B5B69044DA /* selectors.js */,
 				43845C513B42F8093288FFA5 /* toolbar-16.png */,
 				8DC84B8A1F91B0CFEA5BDFFB /* toolbar-32.png */,
@@ -278,6 +281,7 @@
 				009B01AE9F2BB7FAFDE67C97 /* icon-512.png in Resources */,
 				CAA9A84BC3148B830EFB5D2B /* icon-96.png in Resources */,
 				5136A6055C9E946A6BFE4697 /* manifest.json in Resources */,
+				35B7AE4F8C2BB42AC0B81D9A /* selectors.es.js in Resources */,
 				6A94FD6DA72C1E06C171E2A9 /* selectors.js in Resources */,
 				BE476BC29BF8BB7DAD920AD3 /* toolbar-16.png in Resources */,
 				67636D96D119CA4AE276E7CB /* toolbar-32.png in Resources */,

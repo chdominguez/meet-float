@@ -1,6 +1,6 @@
 // Every Google Meet DOM dependency lives here. Meet changes its UI often:
 // when a control stops working, fix it in this file.
-// Controls are matched by aria-label / tooltip prefixes (English + Spanish UI)
+// Controls are matched by aria-label / tooltip prefixes (English here, Spanish in selectors.es.js)
 // and stable data-* attributes, never obfuscated class names.
 'use strict';
 
@@ -8,16 +8,23 @@
   // Label prefixes, per state. "on" = label shown while the feature is ON
   // (e.g. "Turn off microphone" is shown while the mic is on).
   const L = {
-    micOn:   [/^turn off microphone/i, /^desactivar (el )?micr[oó]fono/i],
-    micOff:  [/^turn on microphone/i,  /^activar (el )?micr[oó]fono/i],
-    camOn:   [/^turn off camera/i,     /^desactivar (la )?c[aá]mara/i],
-    camOff:  [/^turn on camera/i,      /^activar (la )?c[aá]mara/i],
-    leave:   [/^leave call/i, /^(salir de|abandonar) (la )?llamada/i, /^colgar/i],
-    handUp:  [/^lower hand/i, /^bajar (la )?mano/i],
-    handDown:[/^raise hand/i, /^levantar (la )?mano/i],
-    ccOn:    [/^turn off captions/i, /^desactivar (los )?subt[ií]tulos/i, /^ocultar subt[ií]tulos/i],
-    ccOff:   [/^turn on captions/i,  /^activar (los )?subt[ií]tulos/i, /^mostrar subt[ií]tulos/i],
+    micOn:   [/^turn off microphone/i],
+    micOff:  [/^turn on microphone/i],
+    camOn:   [/^turn off camera/i],
+    camOff:  [/^turn on camera/i],
+    leave:   [/^leave call/i],
+    handUp:  [/^lower hand/i],
+    handDown:[/^raise hand/i],
+    ccOn:    [/^turn off captions/i],
+    ccOff:   [/^turn on captions/i],
   };
+
+  const es = window.MeetLocaleEs;
+  if (!es) {
+    console.error('Meet Float: selectors.es.js did not load (check manifest.json content_scripts order).');
+    throw new Error('MeetLocaleEs missing');
+  }
+  for (const k of Object.keys(L)) L[k].push(...es.labels[k]);
 
   const label = (el) => (el && (el.getAttribute('aria-label') || el.getAttribute('data-tooltip') || '')).trim();
 
@@ -58,7 +65,9 @@
     video.closest('[data-ssrc]') ||
     video.parentElement?.parentElement?.parentElement || null;
 
-  const BUTTONISH = /^(more options|más opciones|pin|unpin|fijar|dejar de fijar|mute|silenciar|remove|quitar|you|tú|backgrounds|fondos|apply visual effects|aplicar efectos visuales|encuadrar|reframe|framing|fondos y efectos|backgrounds and effects)/i;
+  const BUTTONISH_EN = ['more options', 'pin', 'unpin', 'mute', 'remove', 'you', 'backgrounds',
+    'apply visual effects', 'reframe', 'framing', 'backgrounds and effects'];
+  const BUTTONISH = new RegExp('^(' + [...BUTTONISH_EN, ...es.buttonish].join('|') + ')', 'i');
 
   const nameFor = (video) => {
     const tile = tileFor(video);
